@@ -12,18 +12,23 @@ import {
     X,
     Sun,
     Moon,
-    MapPin, Phone, ArrowUp, ArrowUpRight, GraduationCap, Copy, Check, Eye, BriefcaseBusiness, Code2, FileText, UserRound
+    MapPin, Phone, ArrowUp, ArrowUpRight, GraduationCap, Copy, Check, Eye, BriefcaseBusiness, Code2, FileText, Hotel, CarFront, Map, Smartphone, ClipboardList, ChevronUp
 } from 'lucide-react';
 
 import Image from 'next/image';
+import Certificates from './certificates';
 
 const email = 'vishwaudantha@gmail.com';
 const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
 
-const links = ['Home', 'About', 'Experience', 'Projects', 'Contact'];
+const links = ['Home', 'About', 'Experience', 'Projects', 'Certificates', 'Contact'];
 
 const projects = [
-    { name: 'Ceylon Railway', category: 'Development', label: 'DEVELOPMENT / AI RESEARCH', status: 'Completed', role: 'Researcher / Web Developer', description: 'Research showcase for an AI-driven intelligent railway operations system in Sri Lanka.', detail: 'Developed a responsive academic research website presenting research components, milestones and documents. My research focuses on ticket fraud detection and risk-aware passenger verification.', tags: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'], image: '/images/projects/ceylon-railway.webp', caption: 'Website screenshot', github: 'https://github.com/Vishwaa8/R26-IT-127-Research-Website', live: 'https://ceylon-railway.vercel.app' },
+    { name: 'Hotel & Villa Booking System', category: 'Web Development', description: 'An accommodation booking platform designed to simplify hotel and villa discovery and reservations.', tags: [], Icon: Hotel },
+    { name: 'DriveEase Vehicle Rental Platform', category: 'Full-Stack Development', description: 'A web-based vehicle rental management platform with vehicle management and persistent data storage.', tags: ['Java', 'JSP', 'Servlet', 'Maven', 'Tomcat'], Icon: CarFront },
+    { name: 'TravelMate', category: 'Project Management', description: 'Coordinating the development of an AI-powered travel companion, including planning, task allocation and progress tracking.', tags: [], Icon: Map },
+    { name: 'STOQO', category: 'Project Management · Mobile Application', description: 'Managing mobile application development through project planning, backlog management, task coordination, and progress tracking.', tags: ['Agile', 'Sprint Planning', 'Task Management', 'Team Coordination'], Icon: Smartphone },
+    { name: 'Collecto', category: 'Project Management', description: 'Coordinating development and QA activities, reviewing feedback and tracking project progress.', tags: [], Icon: ClipboardList },
 ];
 
 
@@ -44,7 +49,7 @@ export default function Home() {
 
     const [light, setLight] = useState(false);
     const [menu, setMenu] = useState(false);
-    const [filter, setFilter] = useState('All Projects');
+    const [showAllProjects, setShowAllProjects] = useState(false);
     const [activeSection, setActiveSection] = useState('Home');
 
     useEffect(() => {
@@ -423,44 +428,31 @@ export default function Home() {
                     <p>Selected work across software development and project management.</p>
                     <div className="about-rule" />
                 </div>
-                <div className="project-filters" role="group" aria-label="Filter projects">
-                    {['All Projects', 'Development', 'Management'].map(item => <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}
-                </div>
-                <div className="project-grid featured-project-grid">
-                    {projects.filter(project => filter === 'All Projects' || project.category === filter).map(project => (
-                        <article className="project-card featured-project" key={project.name}>
-                            <div className="project-preview railway-preview" aria-label="Ceylon Railway website previews">
-                                <div className="railway-browser railway-back">
-                                    <div className="browser-bar" aria-hidden="true"><i/><i/><i/></div>
-                                    <Image src="/images/projects/ceylon-milestones.webp" alt="Ceylon Railway research milestones" width={1440} height={840} unoptimized />
-                                </div>
-                                <div className="railway-browser railway-front">
-                                    <div className="browser-bar" aria-hidden="true"><i/><i/><i/></div>
-                                    <Image src={project.image} alt="Ceylon Railway home page" width={1440} height={800} unoptimized />
-                                </div>
-                            </div>
-                            <div className="project-body featured-project-body">
-                                <span className="project-status featured-status"><Check size={16}/>{project.status}</span>
-                                <span className="project-category">{project.label}</span>
+                <div className="minimal-project-count" aria-live="polite">Showing {showAllProjects ? projects.length : 2} of {projects.length} projects</div>
+                <div className="project-grid minimal-project-grid" id="project-list">
+                    {projects.slice(0, showAllProjects ? projects.length : 2).map(({ Icon, ...project }, index) => (
+                        <article className="project-card minimal-project-card" key={project.name}>
+                            <div className="minimal-project-top"><span className="minimal-project-icon"><Icon size={25} aria-hidden="true" /></span><span>{String(index + 1).padStart(2, '0')}</span></div>
+                            <div className="minimal-project-content">
+                                <span className="project-category">{project.category}</span>
                                 <h3>{project.name}</h3>
-                                <p>AI-driven intelligent railway operations system in Sri Lanka, showcasing research, milestones, and findings.</p>
-                                <div className="featured-role"><UserRound size={19}/><span><strong>Role:</strong> {project.role}</span></div>
-                                <div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-                                <div className="featured-links">
-                                    <a className="featured-primary" href={project.github} target="_blank" rel="noreferrer"><Github size={21}/> GitHub <ArrowUpRight size={16}/></a>
-                                    <a className="featured-secondary" href={project.live} target="_blank" rel="noreferrer">Live Website <ArrowUpRight size={17}/></a>
-                                </div>
+                                <p>{project.description}</p>
                             </div>
+                            {project.tags.length > 0 && <div className="minimal-project-tech"><span>{project.name === 'STOQO' ? 'MANAGEMENT PRACTICES' : 'TECHNOLOGIES'}</span><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>}
                         </article>
                     ))}
-                    {filter === 'Management' && <p className="project-empty">Management projects will be added here in the future.</p>}
+                </div>
+                <div className="minimal-project-actions">
+                    <button type="button" className="minimal-project-toggle" aria-expanded={showAllProjects} aria-controls="project-list" onClick={() => setShowAllProjects(value => !value)}>{showAllProjects ? 'Show Less' : 'View More Projects'}{showAllProjects ? <ChevronUp size={19} /> : <ArrowDown size={19} />}</button>
                 </div>
             </section>
+
+            <Certificates />
 
             {/* CONTACT SECTION */}
             <section className="contact-section" id="contact" aria-labelledby="contact-title">
                 <div className="about-heading">
-                    <span>04 / GET IN TOUCH</span>
+                    <span>05 / GET IN TOUCH</span>
                     <div className="about-heading-line" />
                 </div>
                 <div className="contact-intro">

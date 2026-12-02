@@ -39,8 +39,8 @@ Built with Next.js and TypeScript, the website features a minimal black-and-whit
 - Sticky navigation with automatic active-section highlighting
 - Smooth scrolling between sections
 - Professional experience timeline
-- Featured project showcase with browser mockups
-- Interactive project filtering
+- Minimal project cards with descriptions and confirmed technologies
+- Expandable project list with View More and Show Less
 - Resume viewing and downloading
 - Direct Gmail integration
 - Copy-to-clipboard email functionality
@@ -54,21 +54,28 @@ Built with Next.js and TypeScript, the website features a minimal black-and-whit
 | Home | Professional introduction and resume access |
 | About Me | Personal background and academic qualifications |
 | Experience | Professional career journey and responsibilities |
-| Projects | Selected development and research projects |
+| Projects | Selected software development and project management projects |
+| Certificates | 15 cloud learning achievements from Microsoft Learn and AWS SimuLearn |
 | Contact | Professional contact information and social links |
 
-## Featured Project
+## Selected Projects
 
-### Ceylon Railway
+| Project | Area |
+|---|---|
+| Hotel & Villa Booking System | Web Development |
+| DriveEase Vehicle Rental Platform | Full-Stack Development |
+| TravelMate | Project Management |
+| STOQO | Project Management · Mobile Application |
+| Collecto | Project Management |
 
-An AI-driven intelligent railway operations research project focused on improving railway operations in Sri Lanka.
+The first two projects appear by default; the remaining three are available through View More Projects.
 
-**Role:** Researcher / Web Developer
+## Certificates & Achievements
 
-**Technologies:** HTML5, CSS3, JavaScript, Vercel
+- Microsoft Learn: 5 Azure module completion achievements
+- AWS SimuLearn: 10 course completion certificates
 
-- [Live Website](https://ceylon-railway.vercel.app/)
-- [GitHub Repository](https://github.com/Vishwaa8/R26-IT-127-Research-Website)
+These are academic cloud learning achievements, not exam-based professional certifications.
 
 ## Technology Stack
 
@@ -89,13 +96,18 @@ vishwa-portfolio/
 ├── app/
 │   ├── globals.css
 │   ├── layout.tsx
-│   └── page.tsx
+│   ├── page.tsx
+│   ├── certificates.tsx
+│   └── certificate-data.ts
 ├── public/
 │   ├── images/
 │   │   ├── portrait.webp
 │   │   ├── about.webp
 │   │   ├── experience.webp
 │   │   └── projects/
+│   ├── certificates/
+│   │   ├── azure/
+│   │   └── aws/
 │   └── resume/
 │       ├── project-management-cv.pdf
 │       └── software-engineering-cv.pdf
