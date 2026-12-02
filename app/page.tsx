@@ -180,7 +180,13 @@ export default function Home() {
 
             {/* HOME SECTION */}
 
-            <section className="hero" id="home">
+            <section className="hero cinematic-hero" id="home">
+                <div className="hero-stage">
+                    <div className="hero-glass hero-glass-back" aria-hidden="true" />
+                    <div className="hero-glass hero-glass-front" aria-hidden="true" />
+                    <div className="hero-platform" aria-hidden="true" />
+                    <Image src="/images/hero-portrait.webp" alt="Professional black and white seated portrait" width={800} height={1420} priority unoptimized className="hero-cutout" />
+                </div>
 
                 <div className="intro">
 
@@ -192,9 +198,7 @@ export default function Home() {
                     <p className="eyebrow">HELLO, I’M</p>
 
                     <h1>
-                        Vishwa
-                        <br />
-                        <span>Muthukudaarachchi.</span>
+                        Vishwa <span>Muthukudaarachchi.</span>
                     </h1>
 
                     <p className="role">
@@ -251,17 +255,6 @@ export default function Home() {
                         </a>
 
                     </div>
-                </div>
-
-                <div className="portrait">
-                    <Image
-                        src="/images/portrait.webp"
-                        alt="Professional black and white portrait"
-                        width={1024}
-                        height={1536}
-                        priority
-                        sizes="(max-width: 760px) 90vw, 40vw"
-                    />
                 </div>
 
             </section>
